@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+    --font-raleway: var(--raleway-font);
+
+    --color-brand-primary: #0070f3;
+    --color-brand-secondary: #ff0080;
+
+    --animate-gradient: gradient 15s ease infinite;
+    --animate-pulse-slow: pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+    @keyframes gradient {
+        0% {
+            background-position: 0% 50%;
+        }
+        50% {
+            background-position: 100% 50%;
+        }
+        100% {
+            background-position: 0% 50%;
+        }
+    }
+}
+
+body {
+    background-color: #050505;
+    color: white;
+    font-family: var(--font-raleway), sans-serif;
+}

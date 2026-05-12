@@ -8,7 +8,7 @@ import {
     FaChevronRight,
     FaExternalLinkAlt,
     FaPlay,
-    FaTimes,
+    FaTimes
 } from "react-icons/fa";
 
 interface MediaItem {
@@ -18,7 +18,7 @@ interface MediaItem {
 
 interface ProjectCardProps {
     title: string;
-    description: string;
+    description: React.ReactNode;
     tags: string[];
     url?: string;
     liveUrl?: string;
@@ -33,7 +33,7 @@ export default function ProjectCard({
     url,
     liveUrl,
     coverImage,
-    media,
+    media
 }: ProjectCardProps) {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [currentMediaIndex, setCurrentMediaIndex] = useState(0);
@@ -62,14 +62,11 @@ export default function ProjectCard({
     }, [isModalOpen]);
 
     const nextMedia = () => {
-        if (media) setCurrentMediaIndex((prev) => (prev + 1) % media.length);
+        if (media) setCurrentMediaIndex(prev => (prev + 1) % media.length);
     };
 
     const prevMedia = () => {
-        if (media)
-            setCurrentMediaIndex(
-                (prev) => (prev - 1 + media.length) % media.length,
-            );
+        if (media) setCurrentMediaIndex(prev => (prev - 1 + media.length) % media.length);
     };
 
     const containerStyles = `bg-white/3 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden hover:bg-white/5 transition-all duration-300 flex flex-col group ${(media && media.length > 0) || url ? "cursor-pointer" : ""}`;
@@ -95,10 +92,7 @@ export default function ProjectCard({
             <div className="p-6 flex flex-col flex-1 gap-4">
                 <div className="flex items-center justify-between">
                     <h3 className="text-xl font-bold text-white">{title}</h3>
-                    <div
-                        className="flex gap-2"
-                        onClick={(e) => e.stopPropagation()}
-                    >
+                    <div className="flex gap-2" onClick={e => e.stopPropagation()}>
                         {liveUrl && (
                             <a
                                 href={liveUrl}
@@ -111,12 +105,10 @@ export default function ProjectCard({
                     </div>
                 </div>
 
-                <p className="text-gray-400 text-sm leading-relaxed">
-                    {description}
-                </p>
+                <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
 
                 <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                    {tags.map((tag) => (
+                    {tags.map(tag => (
                         <span
                             key={tag}
                             className="px-2 py-1 rounded-md bg-white/5 border border-white/10 text-[10px] uppercase tracking-wider text-gray-400"
@@ -132,10 +124,7 @@ export default function ProjectCard({
     return (
         <>
             {media && media.length > 0 ? (
-                <div
-                    className={containerStyles}
-                    onClick={() => setIsModalOpen(true)}
-                >
+                <div className={containerStyles} onClick={() => setIsModalOpen(true)}>
                     {CardContent}
                 </div>
             ) : url ? (
@@ -154,7 +143,7 @@ export default function ProjectCard({
                         exit={{ opacity: 0 }}
                         transition={{
                             duration: 0.2,
-                            ease: "easeOut",
+                            ease: "easeOut"
                         }}
                         className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/95 backdrop-blur-md p-4 md:p-12"
                         onClick={closeModal}
@@ -164,7 +153,7 @@ export default function ProjectCard({
                             animate={{ opacity: 1, scale: 1 }}
                             transition={{
                                 duration: 0.2,
-                                ease: "easeOut",
+                                ease: "easeOut"
                             }}
                             onClick={closeModal}
                             className="absolute top-6 right-6 text-white/50 hover:text-white transition-colors z-50 p-2"
@@ -175,7 +164,7 @@ export default function ProjectCard({
                         <div className="flex items-center justify-center gap-4 w-full h-full max-w-7xl mx-auto">
                             {media.length > 1 && (
                                 <button
-                                    onClick={(e) => {
+                                    onClick={e => {
                                         e.stopPropagation();
                                         prevMedia();
                                     }}
@@ -187,7 +176,7 @@ export default function ProjectCard({
 
                             <div
                                 className="relative flex-1 max-w-5xl aspect-video flex items-center justify-center overflow-hidden"
-                                onClick={(e) => e.stopPropagation()}
+                                onClick={e => e.stopPropagation()}
                             >
                                 <AnimatePresence mode="wait">
                                     <motion.div
@@ -198,18 +187,14 @@ export default function ProjectCard({
                                         transition={{
                                             type: "spring",
                                             stiffness: 600,
-                                            damping: 60,
+                                            damping: 60
                                         }}
                                         className="w-full h-full flex items-center justify-center"
                                     >
-                                        {media[currentMediaIndex].type ===
-                                        "image" ? (
+                                        {media[currentMediaIndex].type === "image" ? (
                                             <div className="relative w-full h-full">
                                                 <Image
-                                                    src={
-                                                        media[currentMediaIndex]
-                                                            .url
-                                                    }
+                                                    src={media[currentMediaIndex].url}
                                                     alt={`Media ${currentMediaIndex}`}
                                                     fill
                                                     className="object-contain"
@@ -229,7 +214,7 @@ export default function ProjectCard({
 
                             {media.length > 1 && (
                                 <button
-                                    onClick={(e) => {
+                                    onClick={e => {
                                         e.stopPropagation();
                                         nextMedia();
                                     }}
@@ -246,15 +231,14 @@ export default function ProjectCard({
                                     key={idx}
                                     initial={false}
                                     animate={{
-                                        width:
-                                            idx === currentMediaIndex ? 24 : 8,
+                                        width: idx === currentMediaIndex ? 24 : 8,
                                         backgroundColor:
                                             idx === currentMediaIndex
                                                 ? "rgba(255, 255, 255, 1)"
-                                                : "rgba(255, 255, 255, 0.2)",
+                                                : "rgba(255, 255, 255, 0.2)"
                                     }}
                                     className="h-2 rounded-full cursor-pointer"
-                                    onClick={(e) => {
+                                    onClick={e => {
                                         e.stopPropagation();
                                         setCurrentMediaIndex(idx);
                                     }}

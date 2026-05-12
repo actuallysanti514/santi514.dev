@@ -48,11 +48,18 @@ export default function ProjectsSection() {
                             coverImage="https://i.imgur.com/wDhlI1q.png"
                         />
                         <ProjectCard
-                            title="SilvioGamer's One Block Videos"
-                            description="Some of SilvioGamer's One Block mods were made by me, comissioned as a thirdparty. Kept working on more related unreleased stuff after."
-                            tags={["Private", "Java", "Forge"]}
-                            coverImage="https://i.imgur.com/i9mzxLf.jpeg"
+                            title="YouTuber Comissions"
+                            description="A curated list of some of the YouTuber mod comissions I've done and/or participated in as a thirdparty in several studios through the years."
+                            tags={["Private", "Java", "Forge", "Fabric"]}
+                            coverImage="https://img.youtube.com/vi/jVzm-NSgODQ/maxresdefault.jpg"
                             media={[
+                                // Ryguyrocky
+                                { type: "youtube", url: "uz8g-HP0SYw" },
+                                { type: "youtube", url: "jVzm-NSgODQ" },
+                                { type: "youtube", url: "DidOAJ2hjPQ" },
+                                { type: "youtube", url: "PYBfMs7C47I" },
+
+                                // Silvio Gamer
                                 { type: "youtube", url: "n4UsXwU5NCE" },
                                 { type: "youtube", url: "q2gASoe6yeg" }
                             ]}
@@ -79,6 +86,7 @@ export default function ProjectsSection() {
                                 "Unfinished",
                                 "Java",
                                 "Spigot",
+                                "NMS",
                                 "Paper",
                                 "MariaDB",
                                 "MySQL",
